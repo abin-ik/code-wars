@@ -1,2 +1,5 @@
-    c=" ".join(s1[i:i+2])
-            l.append(c)
+if x % n == 0:
+        k = x // n
+        return k
+    else:
+        return -1
