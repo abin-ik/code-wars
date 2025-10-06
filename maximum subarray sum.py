@@ -11,18 +11,29 @@
 #Empty list is considered to have zero greatest sum. Note that the empty list or array is also a valid sublist/subarray.
 
 
-import numpy as np
 def max_sequence(num):
-
-    s1 = np.sum(num)
-    s=0
     
-    for i in len(range(num)):
-        s=s+i
-        if s > s1:
-            print()
-            return s
-        
+    max_sum=0
+    current_sum = 0
+    start = 0
+    end = 0
+    temp_start=0
+
+    if all(x<0 for x in num):
+        return 0
+    else:
+    
+        for i in range(len(num)):
+            current_sum += num[i]
+            if current_sum<0:
+                current_sum=0
+                temp_start = i + 1
+            elif current_sum>max_sum:
+                max_sum = current_sum
+                start = temp_start
+                end = i
+        return f"{max_sum} (Sum of {num[start : end+1]})"
 
 
 print(max_sequence([-2, 1, -3, 4, -1, 2, 1, -5, 4]))
+print(max_sequence([-2]))
